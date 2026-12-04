@@ -485,6 +485,7 @@ tr.rs-hi td{background:var(--panel2)}
     <a href="edge-guide.html" title="勝率庫教學：55 個訊號的進出場依據與勝率排名"><svg viewBox="0 0 24 24"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 0-3 3z"/><path d="M4 4v16M8 9h7M8 13h7"/></svg>勝率庫教學</a>
     <a href="#/seasonal" data-route="seasonal" title="季節性：美股休市日系列（A／B／C 日、NQ 期貨、B 日提醒行事曆）"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>季節性</a>
     <a href="#/seasonmap" data-route="seasonmap" title="季節策略：今天該做什麼、各指數季節趨勢、敢下單的多空窗口、2026-11→2027-12 逐日時間軸（含 FOMC 與固定事件）"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 6-6 9 0s6 6 9 0"/><path d="M3 9c3-6 6-6 9 0s6 6 9 0"/></svg>季節策略</a>
+    <a href="#/trusttrap" data-route="trusttrap" title="投信套牢股：投信近 120 日成本被套 25% 以上，隔天開盤買、抱 20～40 天（每天晚上更新）"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M7 8l4 5 3-3 5 7"/><path d="M15 17h4v-4"/></svg>投信套牢</a>
     <a href="#/midterm" data-route="midterm"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 15l4-5 4 3 5-7"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>期中選舉年</a>
     <a href="#/settle" data-route="settle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>月結算效應</a>
   </nav>
@@ -539,6 +540,7 @@ tr.rs-hi td{background:var(--panel2)}
   <section id="view-season" hidden><div class="modbar">三大指數週季節性（S&amp;P 500 / 那斯達克 / 台股加權，逐週歷史平均漲跌與上漲機率）· <a href="https://claude.ai/artifact/AreWZ1CXrUYTPgyed1mSPk" target="_blank" rel="noopener">原始頁面</a></div><div id="mod-season" class="modhost loading">載入季節性統計…</div></section>
   <section id="view-seasonal" hidden><div class="modbar">季節性：美股休市日系列（外資放假日台股大小型股、復市後 C 日、NQ 期貨台股時段、接下來的 B 日提醒行事曆；2012–2026 統計，2026-10-28 更新）</div><div id="mod-seasonal" class="modhost loading">載入季節性研究…</div></section>
   <section id="view-seasonmap" hidden><div class="modbar">季節策略地圖：今天該做什麼、各指數年度平均路徑、半月勝率、敢下單的 A 級／閃窗口（潛在漲幅）、2026-11→2027-12 逐日多空時間軸疊 FOMC／CPI／非農／結算／MSCI／台美假日（資料 1998-01～2026-10，2026-10-29 整理）· <a href="https://claude.ai/artifact/CWsEfe3d78w64yZ22xTyE4" target="_blank" rel="noopener">原始頁面</a></div><div id="mod-seasonmap" class="modhost loading">載入季節策略…</div></section>
+  <section id="view-trusttrap" hidden><div id="mod-trusttrap" class="modhost loading">載入投信套牢…</div></section>
   <section id="view-midterm" hidden><div class="modbar">2026 期中選舉年季節性地圖（美股黃金 8 日、選後路徑、台指期選前／選後、月內季節性、歷年勝率表）· <a href="https://claude.ai/artifact/NdDfGQevXegm2ZtytR8LKL" target="_blank" rel="noopener">原始頁面</a></div><div id="mod-midterm" class="modhost loading">載入期中選舉年統計…</div></section>
   <section id="view-settle" hidden><div class="modbar">台指月結算效應（2001 年起 304 次結算的統計）· <a href="https://claude.ai/artifact/7WQhFcMA3vQkMErW5aTHac" target="_blank" rel="noopener">原始頁面</a></div><div id="mod-settle" class="modhost loading">載入月結算統計…</div></section>
   <section id="view-notes" hidden>
@@ -2287,7 +2289,7 @@ window.__INLINE_MODS = { midterm: {"z": "H4sIAJUk4GoC/+V9a3MTV7boX+lDLpEUS+1+6Wl
 /* GitHub 倉庫（owner/repo）：填入後 header 會出現「立即更新」按鈕，開啟 Actions 手動觸發頁 */
 window.__REPO = window.__REPO || 'gsinvest016-create/hub';
 (function(){ var b = document.getElementById('btnUpdate'); if (b && window.__REPO) { b.href = 'https://github.com/' + window.__REPO + '/actions/workflows/update.yml'; b.hidden = false; } })();
-var ROUTES = ['market', 'home', 'flow', 'recs', 'reports', 'daily', 'stock', 'radar', 'ideas', 'edge', 'signals', 'research', 'supply', 'season', 'seasonal', 'seasonmap', 'midterm', 'settle', 'notes'];
+var ROUTES = ['market', 'home', 'flow', 'recs', 'reports', 'daily', 'stock', 'radar', 'ideas', 'edge', 'signals', 'research', 'supply', 'season', 'seasonal', 'seasonmap', 'trusttrap', 'midterm', 'settle', 'notes'];
 function parseHash() {
   var hsh = (location.hash || '').replace(/^#\/?/, ''), parts = hsh.split('/').filter(Boolean);
   var route = parts[0] || 'market', arg = parts[1] || '';
@@ -2322,6 +2324,7 @@ function showRoute() {
   else if (r.route === 'season') mountModule('season');
   else if (r.route === 'seasonal') mountModule('seasonal');
   else if (r.route === 'seasonmap') mountModule('seasonmap');
+  else if (r.route === 'trusttrap') mountModule('trusttrap');
   else if (r.route === 'midterm') mountModule('midterm');
   else if (r.route === 'settle') mountModule('settle');
   window.scrollTo({ top: 0 });
