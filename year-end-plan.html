@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台股年底兩段操作計畫</title>
+<meta name="claude:search" content="台股加權指數12月到1月的季節性操作計畫：聖誕行情與紅包行情分兩段操作，春節休市期間空手。頁面有部位時間軸、2026與2018年對照、進場條件檢查表，以及近10年回測的逐年報酬圖表。白底黑字、紅漲綠跌的財經報告版面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a trading-desk briefing for colleagues, dense and calm
+   IDEA a broker's year-end strategy sheet: one position bar across the calendar, red up / green down as Taiwan quotes it
+   PICTURE position-size band at true time scale, 12/8 to mid-Feb: watch, full, half, holiday flat, second leg
+   COLOUR white ground, ink #101418, Taiwan red for gains, green for losses, one yellow slab behind the key figure
+   TYPE Noto Sans TC 900/400 for text, Manrope 800 for figures
+   LAYOUT finding title across the top, timeline full width under it, figures beneath; sections stack below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#596370,#9aa4b0);--rule:light-dark(#e2e5e9,#2a3139);--panel:light-dark(#f4f5f7,#181d24);--up:light-dark(#d4213d,#ff5f6f);--dn:light-dark(#0c8a4b,#3cc77f);--slab:#ffd84a;--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:900;font-size:clamp(30px,4.6vw,50px);line-height:1.12;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(22px,2.6vw,28px);line-height:1.3;margin:0 0 14px;text-wrap:balance}
+h3{font-size:17px;font-weight:700;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:17px}
+.meta{color:var(--mute);font-size:14px}
+.num{font-family:Manrope,"Noto Sans TC",sans-serif;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.top{border-top:6px solid var(--ink)}
+.fig{position:relative;height:300px;margin:18px 0 8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px "Noto Sans TC",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cap{font-size:14px;color:var(--mute);max-width:none}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0;border-top:1px solid var(--rule);margin-top:18px}
+.kf>div{padding:16px 20px 14px 0;border-bottom:1px solid var(--rule)}
+.kf b{display:block;font-size:clamp(34px,5vw,48px);line-height:1.1}
+.kf>div>span{font-size:14px;color:var(--mute)}
+.slab{background:var(--slab);color:#101418;padding:0 8px;margin-left:-8px;display:inline-block}
+.slab+span{color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 0;padding-left:max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:12px 10px;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-bottom-color:var(--up);outline:none}
+.scroll{overflow-x:auto}
+section{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.panel{background:var(--panel);padding:18px 20px;border-left:4px solid var(--rule)}
+.panel.a{border-left-color:var(--up)}.panel.b{border-left-color:var(--dn)}
+.panel ul{margin:6px 0 0;padding-left:1.2em}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:700;text-align:left;color:var(--mute);font-size:13px;border-bottom:2px solid var(--ink);padding:8px 10px 6px}
+td{border-bottom:1px solid var(--rule);padding:9px 10px;vertical-align:top}
+td.r,th.r{text-align:right}
+tr.hi td{background:color-mix(in srgb,var(--slab) 22%,transparent)}
+.tag{font-size:12px;border:1px solid var(--mute);color:var(--mute);padding:0 5px;margin-left:6px;white-space:nowrap}
+.bar{position:relative;height:18px;min-width:80px}
+.bar i{position:absolute;top:2px;height:14px;border-radius:2px}
+.bar .z{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--mute)}
+.pair .bar{height:30px}
+.wide{min-width:640px}
+@media(max-width:600px){.pair .tag{display:table;margin:4px 0 0}.pair th:nth-child(2){width:auto!important}}
+.pair .bar i{height:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:4px 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.chk{display:grid;gap:8px;margin:12px 0}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--rule);cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--up);flex:none}
+.chk label:has(input:checked){border-color:var(--up);background:color-mix(in srgb,var(--up) 7%,transparent)}
+.verdict{padding:14px 16px;font-weight:700;border:2px solid var(--ink)}
+.verdict.go{border-color:var(--up);color:var(--up)}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,.chk input:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+ul.plain{padding-left:1.2em;margin:0}
+ul.plain li{margin-bottom:8px}
+a{color:var(--s1)}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}.fig{height:260px}}
+@media(prefers-reduced-motion:no-preference){.fig rect.pos{transition:opacity .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div style="padding:8px max(5vw,16px);font-size:14px;border-bottom:1px solid var(--rule)"><a href="./" style="text-decoration:none">← 回總站</a></div>
+<header class="band top"><div class="wrap">
+<h1>12月到1月分兩段做：<br>封關前出清，開紅盤再進場</h1>
+<p class="lead">12/21–12/23 依條件進場，1/5 出一半，春節封關前全部出場；開紅盤當天收盤再進場，持有約5個交易日。近10年回測兩段都是10年全勝，但多數年份只是小賺。今年指數在年線以下，比較接近2018和2022，預期要保守。</p>
+<p class="meta">2026年12月8日整理，供團隊內部參考，不構成投資建議。回測以加權指數收盤價計算，不含股息與交易成本。</p>
+<div class="fig" id="tl" role="img" aria-label="部位時間軸：12/8到12/20觀察期空手，12/21進一半，12/23到1/5滿倉，1/5到封關半倉，春節休市空手，開紅盤後約5個交易日第二段滿倉"><svg id="tls"></svg></div>
+<p class="cap">紅色高度代表部位（以計畫部位為100%）。觀察期內三個事件：12/10 台股反應輝達季報與Fed決議、12/16 台指期12月結算、12/18 美股四巫日。2月的日期是預估，實際以證交所公告為準。</p>
+<div class="kf">
+<div><b class="num up"><span class="slab">+3.1%</span></b><span>第一段平均報酬，10年全賺，中位數 +1.1%</span></div>
+<div><b class="num up">+1.5%</b><span>第二段平均報酬，10年全賺，最差一年 +0.2%</span></div>
+<div><b class="num dn">−4.5%</b><span>若抱過春節的最差一年（2020年新冠），分兩段就是為了避開這種風險</span></div>
+</div>
+</div></header>
+
+<nav aria-label="章節"><div class="scroll">
+<a href="#now">今年現況</a><a href="#plan">時間表</a><a href="#cond">進場條件</a><a href="#leg1">回測：第一段</a><a href="#leg2">回測：第二段</a><a href="#risk">風險與限制</a>
+</div></nav>
+
+<section id="now" class="band"><div class="wrap">
+<h2>今年很像2018年：Fed升息加上科技股利空，12/10是分水嶺</h2>
+<p>12/7 加權指數收 <span class="num">38,886</span> 點，單日跌 <span class="num dn">2,077</span> 點（<span class="num dn">−5.07%</span>），同時跌破月線和年線（約 <span class="num">39,977</span>）。11月全月已經跌了 <span class="num dn">9.05%</span>。輝達季報的申報期限和Fed利率決議都在美國時間12/9，台股12/10開盤時兩個結果都會出來。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>項目</th><th>2018年</th><th>2026年（截至12/8）</th></tr></thead>
+<tbody id="cmp"></tbody></table></div>
+<div class="two" style="margin-top:22px">
+<div class="panel a"><h3>情境A：利空出盡</h3><p style="margin:0">輝達如期申報、財報沒有大幅重編，Fed點陣圖沒有比預期更鷹。可能先跌深反彈、回測年線。<b>照原計畫，12/21 依條件進場。</b></p></div>
+<div class="panel b"><h3>情境B：走2018的路</h3><p style="margin:0">輝達再延期或重編財報，或Fed比預期更鷹。可能像2018年12/19–24那樣續殺。<b>不接刀，第一段可能跳過，等止穩或直接做第二段。</b></p></div>
+</div>
+<p class="meta" style="margin-top:14px">2018年的底部出現在Fed轉鴿那天（2019/1/4），不是升息那天。今年同樣要注意Fed主席記者會對2027年升息步調的說法。</p>
+</div></section>
+
+<section id="plan" class="band"><div class="wrap">
+<h2>時間表：日期只是窗口，條件到了才進場</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>日期</th><th>事件</th><th>動作</th><th class="r">部位</th></tr></thead>
+<tbody id="sched"></tbody></table></div>
+<p class="meta" style="margin-top:10px">用期貨操作：12月合約12/16就結算，第一段直接用1月合約；要抱到封關的部位，1/20前轉到2月合約。12/25 行憲紀念日台股應休市。</p>
+</div></section>
+
+<section id="cond" class="band"><div class="wrap two">
+<div>
+<h2>12/21 前確認：四項至少符合兩項</h2>
+<div class="chk" id="chk"></div>
+<div class="verdict" id="vd" aria-live="polite"></div>
+<p style="margin-top:12px"><button type="button" id="rst">清除勾選</button></p>
+<p class="meta">勾選只存在你自己的瀏覽器，其他人看不到。</p>
+</div>
+<div>
+<h2>風險控制</h2>
+<ul class="plain">
+<li><b>停損：</b>跌破12/7低點，或12/10之後的新低，第一段出場。</li>
+<li><b>部位：</b>今年在年線下，那兩年第一段只賺 <span class="num up">+0.4%</span> 和 <span class="num up">+2.1%</span>，中途回檔最多 <span class="num dn">−3.0%</span>。部位要能承受3–5%的回檔，今年波動更大。</li>
+<li><b>工具：</b>第一段可用0050／006208或台指期1月合約；第二段平均只賺1.5%，ETF一來一回成本約0.3–0.4%，建議用小台或微台。</li>
+<li><b>槓桿：</b>10年全勝只是10個樣本，而且是台股的大多頭年代，不要因為勝率高就放大槓桿。</li>
+<li><b>第二段只抱5天左右：</b>抱到20天，平均報酬反而低於隨便哪天進場。</li>
+</ul>
+</div>
+</div></section>
+
+<section id="leg1" class="band"><div class="wrap">
+<h2>第一段：10年都賺，但一半的年份不到 +1%</h2>
+<p>12/23（或之前最後一個交易日）收盤進場，1月第2個交易日收盤出一半，封關前最後一個交易日收盤出另一半。2020/21和2025/26兩個大多頭年把平均拉到+3.1%。</p>
+<div class="scroll"><table class="wide">
+<thead><tr><th>年度</th><th class="r">進場點位</th><th class="r">1月初出一半</th><th class="r">封關前出一半</th><th>整體報酬</th><th class="r">整體</th><th class="r">最大回檔</th></tr></thead>
+<tbody id="y1"></tbody></table></div>
+<p class="meta" style="margin-top:8px">標示「年線下」的是進場時指數在240日均線以下的年度，和今年情況最接近。</p>
+<h3 style="margin-top:26px">只抱到1月初，優勢不大；抱到封關前才有明顯優勢</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>做法</th><th class="r">平均</th><th class="r">中位數</th><th class="r">勝率</th><th class="r">最差</th><th>和隨便哪天進場比</th></tr></thead>
+<tbody id="s1"></tbody></table></div>
+<p class="meta" style="margin-top:8px">等到12/23才進場不會買得比較便宜：12/8到12/23這段平均漲跌約0%，10年裡有6年反而上漲。等待的好處是先看到事件結果。</p>
+</div></section>
+
+<section id="leg2" class="band"><div class="wrap">
+<h2>第二段：放棄約0.7%的春節跳空，換掉休市期間的尾端風險</h2>
+<p>比較兩種做法：直接抱過春節（封關前收盤到開紅盤後第5個交易日），以及封關前出場、開紅盤當天收盤再進場、持有到第5個交易日。2020年新冠和2025年DeepSeek都發生在台股休市期間，分兩段的做法反而是在殺低後買進。</p>
+<div class="legend"><span><i style="background:var(--s2)"></i>抱過春節</span><span><i style="background:var(--s1)"></i>分兩段（開紅盤收盤再進）</span></div>
+<div class="scroll"><table class="pair">
+<thead><tr><th>春節年份</th><th style="width:60%">報酬比較</th><th class="r">抱過春節</th><th class="r">分兩段</th></tr></thead>
+<tbody id="y2"></tbody></table></div>
+<div class="two" style="margin-top:26px">
+<div>
+<h3>開紅盤收盤進場，抱5天最好</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>持有天數</th><th class="r">平均</th><th class="r">勝率</th><th class="r">最差</th><th class="r">隨便哪天進場</th></tr></thead>
+<tbody id="s2"></tbody></table></div>
+</div>
+<div>
+<h3>如果抱過春節，什麼時候出場</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>後一半出場點</th><th class="r">平均</th><th class="r">勝率</th><th class="r">最差</th></tr></thead>
+<tbody id="s3"></tbody></table></div>
+<p class="meta" style="margin-top:8px">進場一律是12/23收盤。開紅盤當天收盤出場最差的一年是 −5.0%（2020）。</p>
+</div>
+</div>
+</div></section>
+
+<section id="risk" class="band"><div class="wrap two">
+<div>
+<h2>季節性失靈的訊號</h2>
+<ul class="plain">
+<li>費城半導體指數跌破季線，或台積電轉弱</li>
+<li>外資現貨加期貨同步大幅站空</li>
+<li>Fed比市場預期更鷹派，而且經濟數據同時轉弱。2018年12月殖利率是下跌的，市場怕的是Fed在經濟轉弱時繼續緊縮。</li>
+<li>2018年12月美股大跌約9%，創1931年以來最差的12月；聖誕行情到12/26才以跌深反彈的形式出現。</li>
+</ul>
+</div>
+<div>
+<h2>回測的限制</h2>
+<ul class="plain">
+<li>樣本只有10年，台股同期從約9,000點漲到28,000點，任何做多策略都會好看。</li>
+<li>使用價格指數，不含股息；期貨另有正逆價差，回測也沒扣交易成本。</li>
+<li>回測是每年無條件進場，沒有套用進場條件和停損。</li>
+<li>2027年春節初一是2/6（週六），封關和開紅盤日期待證交所公告。</li>
+</ul>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>資料：加權指數日收盤價取自 Yahoo Finance（^TWII，2015/1–2026/12/7）。新聞：<a href="https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html">CNBC 輝達延遲申報</a>、<a href="https://www.semafor.com/article/12/07/2026/nvidia-races-to-meet-earnings-report-deadline-as-directors-mull-further-delay">Semafor 申報期限</a>、<a href="https://kpmg.com/us/en/articles/2026/december-2026-fed-primer.html">KPMG 12月Fed預估</a>、<a href="https://udn.com/news/story/7255/9925538">聯合新聞網 12/7 台股</a>、<a href="https://www.ctee.com.tw/news/20261201700117-430201">工商時報 12月作帳行情</a>。2018年的數字為概略值。</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pct=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+'%';
+const cls=v=>v>0?'up':v<0?'dn':'';
+
+const cmp=[
+['12月Fed會議','12/19升息，點陣圖顯示隔年再升兩次','預期12/9升息一碼到4.00–4.25%，市場預期2027年再升兩次'],
+['前一個月','台股10月股災','台股11月跌約9%'],
+['12月初走勢','12/3因G20休戰反彈，12/4跌約3%','12/4那週漲約4.2%，12/7單日跌約5%'],
+['科技龍頭利空','華為孟晚舟被捕，隔年1/2蘋果下修財測','輝達無法如期申報季報，揭露內控重大缺失；OpenAI營收疑慮'],
+['技術面','10月跌破年線，之後數月在年線下','12/7跌破月線與年線'],
+['12月結果','美股全月約−9%；台股約−1~2%，低點延到2019/1/4','待觀察']];
+$('cmp').innerHTML=cmp.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const sched=[
+['12/8 – 12/18','觀察期','不進場，或只用微台小量試單','0%'],
+['12/10（四）','台股反應輝達季報與Fed決議；台積電11月營收','判斷走情境A還是B','0%'],
+['12/16（三）','台指期12月合約結算','觀察','0%'],
+['12/18（五）','美股四巫日','觀察','0%'],
+['12/21 – 12/22','進場窗口','條件符合，先進一半','50%',1],
+['12/23（三）收盤前','聖誕行情起算','條件還在，補到滿','100%',1],
+['12/24 前後','量縮，可能殺低','有急殺可小量加碼','100%'],
+['1/5（二）','1月第2個交易日，聖誕行情結束','出一半','50%',1],
+['1/20（三）前','台指期1月合約結算','期貨部位轉到2月合約','50%'],
+['封關前最後一天（約2/3）','紅包行情結束','全部出場，春節期間空手','0%',1],
+['開紅盤當天收盤（約2/11）','第二段進場','再進場，不用開盤價','100%',1],
+['開紅盤後第5個交易日（約2/17）','第二段結束','全部出場','0%',1]];
+$('sched').innerHTML=sched.map(r=>`<tr${r[4]?' class="hi"':''}><td><b class="num" style="font-family:inherit">${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="r num">${r[3]}</td></tr>`).join('');
+
+const y1=[
+['2016/17',9079,2.29,4.07,3.18,0],['2017/18',10537,2.51,-1.10,0.70,-1.57],['2018/19',9677,-1.90,2.64,0.37,-3.04,1],
+['2019/20',12022,0.73,0.80,0.77,-1.71],['2020/21',14223,5.46,11.10,8.28,0],['2021/22',17947,3.23,-1.52,0.86,-1.52],
+['2022/23',14272,-0.51,4.63,2.06,-1.31,1],['2023/24',17597,-0.21,2.84,1.31,-2.47],['2024/25',23105,-0.85,1.82,0.49,-2.67],['2025/26',28310,6.34,18.70,12.52,0]];
+const mx1=13;
+$('y1').innerHTML=y1.map(r=>`<tr${r[6]?' class="hi"':''}><td><b>${r[0]}</b>${r[6]?'<span class="tag">年線下</span>':''}</td><td class="r num">${r[1].toLocaleString()}</td><td class="r num ${cls(r[2])}">${pct(r[2])}</td><td class="r num ${cls(r[3])}">${pct(r[3])}</td><td><div class="bar" title="${r[0]} 整體 ${pct(r[4])}"><i style="left:0;width:${r[4]/mx1*100}%;background:var(--up)"></i></div></td><td class="r num up">${pct(r[4])}</td><td class="r num ${cls(r[5])}">${r[5]?pct(r[5]):'0%'}</td></tr>`).join('');
+
+const s1=[['只抱到1月初',1.71,1.51,'6/10',-1.90,'+0.46%，61%（7天）'],['全部抱到封關前',4.40,2.74,'8/10',-1.52,'+1.55%，65%（24天）'],['一半一半（計畫）',3.05,1.08,'10/10',0.37,'']];
+$('s1').innerHTML=s1.map(r=>`<tr${r[0].includes('計畫')?' class="hi"':''}><td><b>${r[0]}</b></td><td class="r num ${cls(r[1])}">${pct(r[1])}</td><td class="r num ${cls(r[2])}">${pct(r[2])}</td><td class="r num">${r[3]}</td><td class="r num ${cls(r[4])}">${pct(r[4])}</td><td>${r[5]||'—'}</td></tr>`).join('');
+
+const y2=[['2017',1.01,1.21],['2018',3.78,0.94],['2019',1.33,0.61],['2020',-4.50,1.33,'新冠'],['2021',4.06,0.50],['2022',3.60,2.29],['2023',4.48,0.70],['2024',3.21,0.17],['2025',-0.20,3.45,'DeepSeek'],['2026',4.43,3.91]];
+const lim=5,z=50;
+const seg=(v,c,top)=>{const w=Math.abs(v)/lim*50;return `<i style="top:${top}px;${v>=0?`left:${z}%`:`left:${z-w}%`};width:${w}%;background:${c}"></i>`};
+$('y2').innerHTML=y2.map(r=>`<tr${r[3]?' class="hi"':''}><td><b>${r[0]}</b>${r[3]?`<span class="tag">${r[3]}</span>`:''}</td><td><div class="bar" title="${r[0]}：抱過春節 ${pct(r[1])}，分兩段 ${pct(r[2])}"><span class="z" style="left:${z}%"></span>${seg(r[1],'var(--s2)',2)}${seg(r[2],'var(--s1)',16)}</div></td><td class="r num ${cls(r[1])}">${pct(r[1])}</td><td class="r num ${cls(r[2])}">${pct(r[2])}</td></tr>`).join('')
++`<tr><td><b>平均</b></td><td class="meta">勝率：抱過春節 8/10，分兩段 10/10</td><td class="r num up">+2.1%</td><td class="r num up">+1.5%</td></tr>`;
+
+const s2=[['5天',1.51,'10/10',0.17,'+0.37%，59%',1],['10天',1.08,'8/10',-4.92,'+0.73%，62%'],['20天',0.78,'7/10',-4.03,'+1.46%，64%']];
+$('s2').innerHTML=s2.map(r=>`<tr${r[5]?' class="hi"':''}><td><b>${r[0]}</b></td><td class="r num ${cls(r[1])}">${pct(r[1])}</td><td class="r num">${r[2]}</td><td class="r num ${cls(r[3])}">${pct(r[3])}</td><td class="r num">${r[4]}</td></tr>`).join('');
+
+const s3=[['封關前最後一天',4.40,'8/10',-1.52],['開紅盤當天開盤',5.14,'7/10',-1.33],['開紅盤當天收盤',5.08,'7/10',-4.99],['開紅盤後第5個交易日',6.67,'9/10',-3.73],['開紅盤後第10個交易日',6.07,'9/10',-2.06]];
+$('s3').innerHTML=s3.map(r=>`<tr><td>${r[0]}</td><td class="r num ${cls(r[1])}">${pct(r[1])}</td><td class="r num">${r[2]}</td><td class="r num ${cls(r[3])}">${pct(r[3])}</td></tr>`).join('');
+
+/* checklist */
+const conds=['加權指數重新站回年線（約40,000點）','費城半導體指數止跌，沒有再創新低','外資停止大賣，台指期淨空單沒有再增加','輝達季報風波落地，沒有延期或大幅重編'];
+const KEY='dec-jan-plan-cond-v1';
+let st=[false,false,false,false];
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length===4)st=s.map(Boolean)}catch(e){}
+$('chk').innerHTML=conds.map((c,i)=>`<label for="c${i}"><input type="checkbox" id="c${i}"><span>${c}</span></label>`).join('');
+const vd=()=>{const n=st.filter(Boolean).length,v=$('vd');
+ v.className='verdict'+(n>=2?' go':'');
+ v.textContent=`目前符合 ${n}/4 項：`+(n>=2?'可以進場，12/21–22 先進一半，12/23 收盤前補滿。':n===1?'條件不足，不進場或只用微台小量試單。':'不進場，跳過第一段，等開紅盤後的第二段。');
+ try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+st.forEach((v,i)=>{const b=$('c'+i);b.checked=v;b.addEventListener('change',()=>{st[i]=b.checked;vd()})});
+$('rst').addEventListener('click',()=>{st=[false,false,false,false];st.forEach((v,i)=>$('c'+i).checked=false);vd()});
+vd();
+
+/* timeline: day 0 = 12/8 */
+const D=(m,d)=>m===12?d-8:m===1?23+d:54+d;
+const END=D(2,21);
+const steps=[[0,0],[D(12,21),50],[D(12,23),100],[D(1,5),50],[D(2,3),0],[D(2,11),100],[D(2,17),0]];
+const ticks=[[D(12,8),'12/8'],[D(12,21),'12/21'],[D(1,5),'1/5'],[D(1,20),'1/20'],[D(2,3),'約2/3'],[D(2,11),'約2/11'],[D(2,17),'約2/17']];
+const s=$('tls');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const L=4,R=W<520?24:30,T=40,B=50,pw=W-L-R,ph=H-T-B,narrow=W<520;
+ const x=d=>L+d/END*pw,y=p=>T+ph*(1-p/100);
+ let o=`<defs><pattern id="hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--mute);stroke-width:1.2;opacity:.55"/></pattern></defs>`;
+ o+=`<rect x="${x(0)}" y="${T}" width="${x(D(12,21))-x(0)}" height="${ph}" style="fill:var(--panel)"><title>觀察期 12/8–12/20：空手</title></rect>`;
+ o+=`<rect x="${x(D(2,3))}" y="${T}" width="${x(D(2,11))-x(D(2,3))}" height="${ph}" fill="url(#hp)"><title>春節休市：空手</title></rect>`;
+ for(let i=0;i<steps.length;i++){const [d,p]=steps[i],e=i+1<steps.length?steps[i+1][0]:END;if(!p)continue;
+  o+=`<rect class="pos" x="${x(d)+1}" y="${y(p)}" width="${Math.max(1,x(e)-x(d)-2)}" height="${y(0)-y(p)}" rx="2" style="fill:var(--up)"><title>${p}% 部位</title></rect>`}
+ o+=`<line x1="${L}" x2="${L+pw}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--ink);stroke-width:1.5"/>`;
+ [[2,'12/10'],[8,'12/16'],[10,'12/18']].forEach(([d])=>{o+=`<circle cx="${x(d)}" cy="${y(0)-8}" r="4" style="fill:var(--ink)"><title>事件日</title></circle>`});
+ o+=`<text x="${x(0)+8}" y="${T+20}" style="font-weight:700">觀察期</text>`;
+ if(!narrow)o+=`<text x="${x(0)+8}" y="${T+40}" style="fill:var(--mute)">三個事件日</text>`;
+ o+=`<text x="${(x(D(12,23))+x(D(1,5)))/2}" y="${y(100)+22}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:700">${narrow?'滿倉':'滿倉 100%'}</text>`;
+ o+=`<text x="${(x(D(1,5))+x(D(1,20)))/2}" y="${y(50)+22}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:700">${narrow?'半倉':'半倉 50%'}</text>`;
+ o+=`<line x1="${x(D(1,20))}" x2="${x(D(1,20))}" y1="${y(50)-26}" y2="${y(0)}" style="stroke:var(--ink);stroke-dasharray:3 3"/>`;
+ o+=`<text x="${x(D(1,20))+5}" y="${y(50)-14}">${narrow?'轉倉':'期貨轉倉'}</text>`;
+ const hx=(x(D(2,3))+x(D(2,11)))/2;
+ o+=`<text x="${hx}" y="${T+ph/2+5}" text-anchor="middle">${narrow?'休市':'春節空手'}</text>`;
+ o+=`<text x="${x(D(2,17))+2}" y="${y(100)-12}" text-anchor="end" style="font-weight:700">第二段</text>`;
+ o+=`<text x="${x(D(12,22))}" y="${y(100)-12}" text-anchor="middle" style="font-weight:700">進場</text>`;
+ ticks.forEach(([d,t],i)=>{const yy=y(0)+(i%2?36:18);o+=`<line x1="${x(d)}" x2="${x(d)}" y1="${y(0)}" y2="${yy-12}" style="stroke:var(--rule)"/><text x="${x(d)}" y="${yy}" text-anchor="${i===0?'start':'middle'}" class="num" style="font-family:Manrope,sans-serif;font-weight:700">${t}</text>`});
+ s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>
