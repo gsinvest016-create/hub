@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>台股年底兩段操作計畫</title>
-<meta name="claude:search" content="台股加權指數12月到1月的季節性操作計畫：聖誕行情與紅包行情分兩段操作，春節休市期間空手。頁面有部位時間軸、2026與2018年對照、進場條件檢查表，以及近10年回測的逐年報酬圖表。白底黑字、紅漲綠跌的財經報告版面。">
+<title>台美年底季節策略</title>
+<meta name="claude:search" content="台股與美股12月到1月的季節性操作計畫。台股：聖誕行情與紅包行情分兩段、春節空手，含1月再進場的回測；美股：12月四巫日收盤進場、1月第2個交易日出一半、看1月前5天決定抱到月底。頁面最上方用總站資料自動判讀年線、費半、200日線與進場狀態。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -81,15 +81,40 @@ footer{color:var(--mute);font-size:14px}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}.fig{height:260px}}
 @media(prefers-reduced-motion:no-preference){.fig rect.pos{transition:opacity .3s}}
+.seg{display:inline-flex;border:1px solid var(--ink)}.seg button{border:0;border-right:1px solid var(--ink)}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div style="padding:8px max(5vw,16px);font-size:14px;border-bottom:1px solid var(--rule)"><a href="./" style="text-decoration:none">← 回總站</a></div>
 <header class="band top"><div class="wrap">
-<h1>12月到1月分兩段做：<br>封關前出清，開紅盤再進場</h1>
-<p class="lead">12/21–12/23 依條件進場，1/5 出一半，春節封關前全部出場；開紅盤當天收盤再進場，持有約5個交易日。近10年回測兩段都是10年全勝，但多數年份只是小賺。今年指數在年線以下，比較接近2018和2022，預期要保守。</p>
-<p class="meta">2026年12月8日整理，供團隊內部參考，不構成投資建議。回測以加權指數收盤價計算，不含股息與交易成本。</p>
+<h1>台美年底季節策略：<br>台股分兩段做，美股從四巫日進場</h1>
+<p class="lead">台股：12/21–12/23 依條件進場，1月初出一半，春節封關前全部出場，開紅盤後再做約5個交易日。美股：12月四巫日（第3個週五）收盤進場，1月第2個交易日出一半，剩下一半看1月前5個交易日的漲跌決定抱到月底還是提早出場。兩套都用近10年回測，樣本少，規則要配合當下的盤勢判斷。</p>
+<p class="meta">供團隊內部參考，不構成投資建議。回測以指數收盤價計算，不含股息與交易成本。資料：總站 data/indices.json（2016年起）。</p>
+<div class="kf">
+<div><b class="num up"><span class="slab">10/10</span></b><span>台股兩段做法的第一段勝率，平均 +3.1%，最差 +0.4%</span></div>
+<div><b class="num up">10/10</b><span>美股規則套在標普500的勝率，平均 +1.9%，最差 +0.3%</span></div>
+<div><b class="num dn">−13.4%</b><span>2018年標普從12/1抱到四巫日的跌幅，所以美股不在12月初進場</span></div>
+</div>
+</div></header>
+
+<nav aria-label="章節"><div class="scroll">
+<a href="#status">今日狀態</a><a href="#tw">台股</a><a href="#plan">台股時間表</a><a href="#cond">台股進場條件</a><a href="#leg1">台股回測</a><a href="#jan">1月再進場</a><a href="#us">美股</a><a href="#usbt">美股回測</a><a href="#risk">風險與限制</a>
+</div></nav>
+
+<section id="status" class="band"><div class="wrap">
+<h2>今日狀態：用總站最新收盤自動判讀</h2>
+<p class="meta" id="stDate">讀取總站資料中…</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>市場</th><th>檢查項目</th><th class="r">現況</th><th>判讀</th></tr></thead>
+<tbody id="stBody"><tr><td colspan="4" class="meta">讀取中…</td></tr></tbody></table></div>
+<p class="meta" style="margin-top:10px">只判斷能從價格算出來的項目。台股的外資籌碼和輝達財報兩項，請在下方檢查表手動勾。資料在總站每天收盤後更新。</p>
+</div></section>
+
+<section id="tw" class="band"><div class="wrap">
+<h2>台股：12月到1月分兩段做，封關前出清，開紅盤再進場</h2>
+<p>12/21–12/23 依條件進場，1/5 出一半，春節封關前全部出場；開紅盤當天收盤再進場，持有約5個交易日。近10年回測兩段都是10年全勝，但多數年份只是小賺。今年指數在年線以下，比較接近2018和2022，預期要保守。</p>
+<p class="meta">2026年12月8日整理；12/16 補上美股與1月進場。</p>
 <div class="fig" id="tl" role="img" aria-label="部位時間軸：12/8到12/20觀察期空手，12/21進一半，12/23到1/5滿倉，1/5到封關半倉，春節休市空手，開紅盤後約5個交易日第二段滿倉"><svg id="tls"></svg></div>
 <p class="cap">紅色高度代表部位（以計畫部位為100%）。觀察期內三個事件：12/10 台股反應輝達季報與Fed決議、12/16 台指期12月結算、12/18 美股四巫日。2月的日期是預估，實際以證交所公告為準。</p>
 <div class="kf">
@@ -97,11 +122,8 @@ footer{color:var(--mute);font-size:14px}
 <div><b class="num up">+1.5%</b><span>第二段平均報酬，10年全賺，最差一年 +0.2%</span></div>
 <div><b class="num dn">−4.5%</b><span>若抱過春節的最差一年（2020年新冠），分兩段就是為了避開這種風險</span></div>
 </div>
-</div></header>
+</div></section>
 
-<nav aria-label="章節"><div class="scroll">
-<a href="#now">今年現況</a><a href="#plan">時間表</a><a href="#cond">進場條件</a><a href="#leg1">回測：第一段</a><a href="#leg2">回測：第二段</a><a href="#risk">風險與限制</a>
-</div></nav>
 
 <section id="now" class="band"><div class="wrap">
 <h2>今年很像2018年：Fed升息加上科技股利空，12/10是分水嶺</h2>
@@ -113,6 +135,7 @@ footer{color:var(--mute);font-size:14px}
 <div class="panel a"><h3>情境A：利空出盡</h3><p style="margin:0">輝達如期申報、財報沒有大幅重編，Fed點陣圖沒有比預期更鷹。可能先跌深反彈、回測年線。<b>照原計畫，12/21 依條件進場。</b></p></div>
 <div class="panel b"><h3>情境B：走2018的路</h3><p style="margin:0">輝達再延期或重編財報，或Fed比預期更鷹。可能像2018年12/19–24那樣續殺。<b>不接刀，第一段可能跳過，等止穩或直接做第二段。</b></p></div>
 </div>
+<p class="panel b" style="margin-top:14px"><b>12/16 更新：</b>12/11 加權單日跌約5%，之後繼續破底，跌破12/7低點，走的是情境B。照計畫第一段跳過，改看下方「1月再進場」。即時數字看最上方的今日狀態。</p>
 <p class="meta" style="margin-top:14px">2018年的底部出現在Fed轉鴿那天（2019/1/4），不是升息那天。今年同樣要注意Fed主席記者會對2027年升息步調的說法。</p>
 </div></section>
 
@@ -182,10 +205,66 @@ footer{color:var(--mute);font-size:14px}
 </div>
 </div></section>
 
+<section id="jan" class="band"><div class="wrap">
+<h2>12月條件不足時：1月前3個交易日收盤進場</h2>
+<p>年線下的兩年（2018/19、2022/23），12/23到1月初那段都是虧的，賺的是1月初到封關這段。如果12/21前四項條件不到2項，就跳過12月，改在1月進場、抱到封關前最後一天。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>1月第幾個交易日收盤進場</th><th class="r">平均</th><th class="r">中位數</th><th class="r">勝率</th><th class="r">最差</th></tr></thead>
+<tbody id="janT"></tbody></table></div>
+<div class="two" style="margin-top:22px">
+<div class="panel a"><h3>為什麼是月初</h3><p style="margin:0">1月到封關這段的最低收盤，10年有7年落在前5個交易日，其中4年就是第1天。年線下的兩年，最好的進場點是第2–3天（2019年第3天 +5.9%、2023年第2天 +5.2%）。拖到1月中以後，平均報酬掉到1%以下。</p></div>
+<div class="panel b"><h3>2027年怎麼做</h3><p style="margin:0">1/1（五）休市，第1–3個交易日是 <b>1/4、1/5、1/6</b>。進場前要先看到止穩，例如守住12月低點、站上下降趨勢線。還在破底就連1月也跳過，直接做開紅盤的第二段。</p></div>
+</div>
+<p class="meta" style="margin-top:12px">和12/23進場比：12/23抱到封關平均 +4.4%、最差 −1.5%，還是比1月進場好；1月進場的好處在空頭年少掉12月那段虧損。</p>
+</div></section>
+
+<section id="us" class="band"><div class="wrap">
+<h2>美股：四巫日收盤進場，1月前5天決定抱多久</h2>
+<p>美股沒有春節休市，分兩段的理由不存在；標準的聖誕行情（12月最後5個交易日加1月前2天）在那斯達克平均只有 +0.1%、勝率5成。真正有優勢的是<b>12月四巫日之後</b>：年底的期權結算賣壓出完，接著是作帳和1月初的新資金。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>日期（2026/27）</th><th>事件</th><th>動作</th><th class="r">部位</th></tr></thead>
+<tbody id="usSched"></tbody></table></div>
+<div class="two" style="margin-top:22px">
+<div>
+<h3>規則</h3>
+<ul class="plain">
+<li><b>進場：</b>12月第3個週五（四巫日）收盤。</li>
+<li><b>出一半：</b>1月第2個交易日收盤。</li>
+<li><b>另一半：</b>看1月前5個交易日（12/31收盤到1月第5個交易日收盤）。上漲就抱到1月最後一個交易日；下跌就在第5天收盤出場。</li>
+<li><b>停損（未回測）：</b>標普收盤跌破進場價 −4%、那斯達克 −5%、費半 −8% 全部出場。這幾個數字比10年裡最深的回檔再多一點，回測期間不會觸發。</li>
+</ul>
+</div>
+<div>
+<h3>工具</h3>
+<ul class="plain">
+<li><b>標普500：</b>SPY／VOO，或微型期貨 MES。10年全勝，最穩。</li>
+<li><b>那斯達克：</b>QQQ，或 MNQ。報酬略高，最差一年 −0.6%。</li>
+<li><b>費半：</b>SOXX／SMH。平均報酬最高（+3.6%），但10年有2年虧、中途回檔最多 −7%。</li>
+<li>標普在200日線下的兩年（2018、2022）反而表現好（+6.6%、+2.9%），但只有2個樣本。</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="usbt" class="band"><div class="wrap">
+<h2>美股回測：12月初進場最危險，四巫日之後才有優勢</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>做法</th><th class="r">標普500</th><th class="r">那斯達克</th><th class="r">費半</th></tr></thead>
+<tbody id="usCmp"></tbody></table></div>
+<p class="meta" style="margin-top:8px">每格是平均報酬，括號內是勝率和最差一年。年度標示「2018/19」代表2018年12月進場、2019年1月出場。</p>
+<h3 style="margin-top:26px">規則逐年結果</h3>
+<div class="seg" role="group" aria-label="指數" id="usSeg" style="margin:6px 0 10px"><button type="button" data-k="GSPC" aria-pressed="true">標普500</button><button type="button" data-k="IXIC" aria-pressed="false">那斯達克</button><button type="button" data-k="SOX" aria-pressed="false">費半</button></div>
+<div class="scroll"><table class="wide">
+<thead><tr><th>年度</th><th class="r">四巫日收盤</th><th class="r">1月第2日出一半</th><th class="r">1月前5天</th><th>另一半</th><th class="r">另一半報酬</th><th class="r">整體</th><th class="r">最大回檔</th></tr></thead>
+<tbody id="usY"></tbody><tfoot id="usF"></tfoot></table></div>
+<p class="meta" style="margin-top:8px">標示「200日線下」的是四巫日當天指數在200日均線以下的年度。</p>
+</div></section>
+
 <section id="risk" class="band"><div class="wrap two">
 <div>
 <h2>季節性失靈的訊號</h2>
 <ul class="plain">
+<li>美股四巫日之後一週還在破底，或Fed官員公開談再升息</li>
 <li>費城半導體指數跌破季線，或台積電轉弱</li>
 <li>外資現貨加期貨同步大幅站空</li>
 <li>Fed比市場預期更鷹派，而且經濟數據同時轉弱。2018年12月殖利率是下跌的，市場怕的是Fed在經濟轉弱時繼續緊縮。</li>
@@ -199,6 +278,8 @@ footer{color:var(--mute);font-size:14px}
 <li>使用價格指數，不含股息；期貨另有正逆價差，回測也沒扣交易成本。</li>
 <li>回測是每年無條件進場，沒有套用進場條件和停損。</li>
 <li>2027年春節初一是2/6（週六），封關和開紅盤日期待證交所公告。</li>
+<li>美股規則（四巫日進場、前5天決定抱多久）是看過這10年資料之後才挑出來的，實際效果很可能比回測差。停損數字沒有經過回測。</li>
+<li>美股和台股同一時間做，等於同一個方向加倍押注；2022年1月兩邊都會虧。</li>
 </ul>
 </div>
 </div></section>
@@ -303,6 +384,89 @@ const draw=()=>{
  ticks.forEach(([d,t],i)=>{const yy=y(0)+(i%2?36:18);o+=`<line x1="${x(d)}" x2="${x(d)}" y1="${y(0)}" y2="${yy-12}" style="stroke:var(--rule)"/><text x="${x(d)}" y="${yy}" text-anchor="${i===0?'start':'middle'}" class="num" style="font-family:Manrope,sans-serif;font-weight:700">${t}</text>`});
  s.innerHTML=o};
 const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+
+/* ===== 台美擴充：1月進場表、美股、今日狀態 ===== */
+{
+const $=id=>document.getElementById(id);
+const pct=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+'%';
+const cls=v=>v>0?'up':v<0?'dn':'';
+const fmt=v=>v.toLocaleString(undefined,{maximumFractionDigits:0});
+
+const janT=[['第1天',2.99,2.46,'8/10',-3.26,1],['第2天',2.62,2.88,'8/10',-4.60,1],['第3天',2.26,2.25,'7/10',-4.46,1],['第5天',1.79,1.71,'8/10',-4.53],['第10天',1.23,1.24,'8/10',-4.89],['第15天',-0.22,0.13,'4/8',-7.22]];
+$('janT').innerHTML=janT.map(r=>`<tr${r[5]?' class="hi"':''}><td><b>${r[0]}</b></td><td class="r num ${cls(r[1])}">${pct(r[1])}</td><td class="r num ${cls(r[2])}">${pct(r[2])}</td><td class="r num">${r[3]}</td><td class="r num ${cls(r[4])}">${pct(r[4])}</td></tr>`).join('');
+
+const usSched=[
+['12/9（三）','Fed 利率決議','已過，不在12月初進場','0%'],
+['12/18（五）收盤','四巫日，期權年底結算','進場','100%',1],
+['12/24（四）','提早收盤，12/25休市','續抱','100%'],
+['1/1（五）','休市','續抱','100%'],
+['1/5（二）收盤','1月第2個交易日','出一半','50%',1],
+['1/8（五）收盤','1月第5個交易日','前5天上漲：續抱；下跌：全部出場','50% 或 0%',1],
+['1/29（五）收盤','1月最後一個交易日','剩下一半出場','0%',1]];
+$('usSched').innerHTML=usSched.map(r=>`<tr${r[4]?' class="hi"':''}><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="r num">${r[3]}</td></tr>`).join('');
+
+const cmpRows=[
+['12/1 → 四巫日（12月初就進場）',[-0.63,'7/10',-13.39],[-0.54,'7/10',-14.90],[0.69,'5/10',-13.47]],
+['標準聖誕行情（12月最後5天＋1月前2天）',[0.48,'7/10',-0.88],[0.10,'5/10',-2.48],[0.87,'6/10',-4.31]],
+['12/23 → 1月第2日（台股第一段的時間）',[0.40,'7/10',-1.05],[0.04,'5/10',-2.67],[0.78,'6/10',-4.64]],
+['四巫日 → 1月第2日',[0.88,'9/10',-0.30],[0.60,'8/10',-2.30],[1.70,'7/10',-4.27]],
+['四巫日 → 1月底（全部抱滿）',[2.82,'9/10',-2.27],[3.55,'9/10',-6.13],[5.13,'8/10',-7.39]],
+['規則（一半1月第2日出，另一半看前5天）',[1.94,'10/10',0.28],[2.20,'9/10',-0.65],[3.59,'8/10',-2.79],1]];
+const cell=a=>`<td class="r"><span class="num ${cls(a[0])}">${pct(a[0],2)}</span><br><span class="meta">${a[1]}，最差 ${pct(a[2])}</span></td>`;
+$('usCmp').innerHTML=cmpRows.map(r=>`<tr${r[4]?' class="hi"':''}><td><b>${r[0]}</b></td>${cell(r[1])}${cell(r[2])}${cell(r[3])}</tr>`).join('');
+
+const US={"GSPC": [{"y": "2016/17", "px": 2258.1, "leg1": 0.56, "f5": 1.34, "hold": "1月底", "leg2": 0.92, "tot": 0.74, "mdd": -1.08, "below": false}, {"y": "2017/18", "px": 2675.8, "leg1": 1.39, "f5": 2.77, "hold": "1月底", "leg2": 5.53, "tot": 3.46, "mdd": -0.08, "below": false}, {"y": "2018/19", "px": 2416.6, "leg1": 1.29, "f5": 2.7, "hold": "1月底", "leg2": 11.9, "tot": 6.6, "mdd": -2.9, "below": true}, {"y": "2019/20", "px": 3221.2, "leg1": 0.42, "f5": 0.69, "hold": "1月底", "leg2": 0.13, "tot": 0.28, "mdd": -0.29, "below": false}, {"y": "2020/21", "px": 3709.4, "leg1": 0.47, "f5": 1.83, "hold": "1月底", "leg2": 0.13, "tot": 0.3, "mdd": -1.97, "below": false}, {"y": "2021/22", "px": 4620.6, "leg1": 3.74, "f5": -1.87, "hold": "1月第5日", "leg2": 1.22, "tot": 2.48, "mdd": -1.94, "below": false}, {"y": "2022/23", "px": 3852.4, "leg1": 0.02, "f5": 1.37, "hold": "1月底", "leg2": 5.82, "tot": 2.92, "mdd": -2.28, "below": true}, {"y": "2023/24", "px": 4719.2, "leg1": -0.3, "f5": -0.13, "hold": "1月第5日", "leg2": 0.94, "tot": 0.32, "mdd": -0.79, "below": false}, {"y": "2024/25", "px": 5930.9, "leg1": 0.2, "f5": 0.62, "hold": "1月底", "leg2": 1.85, "tot": 1.03, "mdd": -2.66, "below": false}, {"y": "2025/26", "px": 6834.5, "leg1": 0.99, "f5": 1.11, "hold": "1月底", "leg2": 1.53, "tot": 1.26, "mdd": -0.67, "below": false}], "IXIC": [{"y": "2016/17", "px": 5437.2, "leg1": 0.73, "f5": 2.76, "hold": "1月底", "leg2": 3.27, "tot": 2.0, "mdd": -1.2, "below": false}, {"y": "2017/18", "px": 6936.6, "leg1": 1.86, "f5": 3.68, "hold": "1月底", "leg2": 6.85, "tot": 4.35, "mdd": -0.48, "below": false}, {"y": "2018/19", "px": 6333.0, "leg1": 2.06, "f5": 3.94, "hold": "1月底", "leg2": 14.98, "tot": 8.52, "mdd": -2.26, "below": true}, {"y": "2019/20", "px": 8925.0, "leg1": 1.07, "f5": 1.75, "hold": "1月底", "leg2": 2.53, "tot": 1.8, "mdd": -0.18, "below": false}, {"y": "2020/21", "px": 12755.6, "leg1": 0.5, "f5": 2.43, "hold": "1月底", "leg2": 2.47, "tot": 1.49, "mdd": -1.81, "below": false}, {"y": "2021/22", "px": 15169.7, "leg1": 2.99, "f5": -4.53, "hold": "1月第5日", "leg2": -1.54, "tot": 0.73, "mdd": -2.04, "below": false}, {"y": "2022/23", "px": 10705.4, "leg1": -2.3, "f5": 1.62, "hold": "1月底", "leg2": 8.21, "tot": 2.96, "mdd": -4.65, "below": true}, {"y": "2023/24", "px": 14813.9, "leg1": -1.5, "f5": -1.12, "hold": "1月第5日", "leg2": 0.2, "tot": -0.65, "mdd": -2.27, "below": false}, {"y": "2024/25", "px": 19572.6, "leg1": 0.25, "f5": 0.87, "hold": "1月底", "leg2": 0.28, "tot": 0.27, "mdd": -3.78, "below": false}, {"y": "2025/26", "px": 23307.6, "leg1": 0.38, "f5": 1.02, "hold": "1月底", "leg2": 0.66, "tot": 0.52, "mdd": -1.68, "below": false}], "SOX": [{"y": "2016/17", "px": 900.9, "leg1": 0.99, "f5": 1.34, "hold": "1月底", "leg2": 4.82, "tot": 2.91, "mdd": -0.26, "below": false}, {"y": "2017/18", "px": 1250.9, "leg1": 4.71, "f5": 6.58, "hold": "1月底", "leg2": 8.84, "tot": 6.78, "mdd": -0.19, "below": false}, {"y": "2018/19", "px": 1101.3, "leg1": -0.48, "f5": 0.47, "hold": "1月底", "leg2": 15.51, "tot": 7.51, "mdd": -3.17, "below": true}, {"y": "2019/20", "px": 1853.9, "leg1": 0.01, "f5": 0.97, "hold": "1月底", "leg2": -3.45, "tot": -1.72, "mdd": -3.87, "below": false}, {"y": "2020/21", "px": 2764.7, "leg1": 2.62, "f5": 5.04, "hold": "1月底", "leg2": 4.43, "tot": 3.52, "mdd": -2.21, "below": false}, {"y": "2021/22", "px": 3761.0, "leg1": 6.59, "f5": -3.8, "hold": "1月第5日", "leg2": 0.94, "tot": 3.76, "mdd": -1.91, "below": false}, {"y": "2022/23", "px": 2636.1, "leg1": -2.53, "f5": 6.11, "hold": "1月底", "leg2": 10.84, "tot": 4.16, "mdd": -7.24, "below": true}, {"y": "2023/24", "px": 4117, "leg1": -4.27, "f5": -2.71, "hold": "1月第5日", "leg2": -1.32, "tot": -2.79, "mdd": -5.87, "below": false}, {"y": "2024/25", "px": 4964.9, "leg1": 4.0, "f5": 3.66, "hold": "1月底", "leg2": 1.03, "tot": 2.52, "mdd": -3.79, "below": true}, {"y": "2025/26", "px": 7067.9, "leg1": 5.36, "f5": 4.98, "hold": "1月底", "leg2": 13.17, "tot": 9.27, "mdd": 0, "below": false}]};
+const drawUS=k=>{const R=US[k];
+ $('usY').innerHTML=R.map(r=>`<tr${r.below?' class="hi"':''}><td><b>${r.y}</b>${r.below?'<span class="tag">200日線下</span>':''}</td><td class="r num">${r.px.toLocaleString()}</td><td class="r num ${cls(r.leg1)}">${pct(r.leg1)}</td><td class="r num ${cls(r.f5)}">${pct(r.f5)}</td><td>${r.hold==='1月底'?'抱到1月底':'第5天出場'}</td><td class="r num ${cls(r.leg2)}">${pct(r.leg2)}</td><td class="r num ${cls(r.tot)}"><b>${pct(r.tot,2)}</b></td><td class="r num ${cls(r.mdd)}">${r.mdd?pct(r.mdd):'0%'}</td></tr>`).join('');
+ const t=R.map(r=>r.tot),avg=t.reduce((a,b)=>a+b,0)/t.length,win=t.filter(x=>x>0).length;
+ $('usF').innerHTML=`<tr><td><b>平均</b></td><td></td><td></td><td></td><td class="meta">勝率 ${win}/${t.length}</td><td></td><td class="r num ${cls(avg)}"><b>${pct(avg,2)}</b></td><td class="r num dn">${pct(Math.min(...R.map(r=>r.mdd)))}</td></tr>`;
+ document.querySelectorAll('#usSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
+document.querySelectorAll('#usSeg button').forEach(b=>b.addEventListener('click',()=>drawUS(b.dataset.k)));
+drawUS('GSPC');
+
+/* 今日狀態：讀總站 data/indices.json */
+async function loadIdx(){
+ const r=await fetch('data/indices.json',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);
+ let o=await r.json();
+ if(o&&typeof o.z==='string'){const bin=atob(o.z),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const txt=await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text();o=JSON.parse(txt)}
+ return o}
+const md=s=>+s.slice(4,6)+'/'+ +s.slice(6);
+const thirdFri=(y,m)=>{const d=new Date(Date.UTC(y,m-1,1)),off=(5-d.getUTCDay()+7)%7;return `${y}${String(m).padStart(2,'0')}${String(1+off+14).padStart(2,'0')}`};
+const ok=t=>`<span class="up"><b>✓</b> ${t}</span>`,no=t=>`<span class="dn"><b>✗</b> ${t}</span>`,wait=t=>`<span class="meta">… ${t}</span>`;
+loadIdx().then(I=>{
+ const B=I.bars,rows=[];
+ const C=k=>(B[k]||[]).map(x=>x[4]);
+ const ma=(c,n,i=c.length-1)=>i+1<n?null:c.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n;
+ const tw=B.TWII,tc=C('TWII'),last=tw[tw.length-1][0];
+ const Y=+last.slice(4,6)>=6?+last.slice(0,4):+last.slice(0,4)-1;
+ $('stDate').textContent=`總站資料：加權到 ${md(last)}、美股到 ${md((B.GSPC||[[last]]).slice(-1)[0][0])} 收盤。`;
+ // 台股 1 年線
+ const m240=ma(tc,240),c0=tc[tc.length-1],gap=(c0/m240-1)*100;
+ rows.push(['台股','加權 vs 年線（240日）',`${fmt(c0)}／${fmt(m240)}<br><span class="meta">${pct(gap)}</span>`,c0>m240?ok('站上年線，條件1符合'):no(`還差 ${fmt(m240-c0)} 點`),c0>m240]);
+ // 台股 2 止穩天數
+ const n60=tw.slice(-60);let li=0;n60.forEach((b,i)=>{if(b[3]<=n60[li][3])li=i});
+ const days=n60.length-1-li;
+ rows.push(['台股','距60日最低點',`${fmt(n60[li][3])}（${md(n60[li][0])}）<br><span class="meta">已過 ${days} 個交易日</span>`,days>=5?ok('5天以上沒破底，有止穩跡象'):days===0?no('今天創新低，先看之後守不守得住'):no(`低點才過 ${days} 天，還沒確認止穩`),null]);
+ // 費半
+ const sc=C('SOX');if(sc.length){const lo60=Math.min(...sc.slice(-60)),lo10=Math.min(...sc.slice(-10)),s0=sc[sc.length-1],m20=ma(sc,20);
+  const fresh=lo10<=lo60;rows.push(['台股','費半近10日是否創60日新低',`${fmt(s0)}<br><span class="meta">60日低 ${fmt(lo60)}，月線 ${fmt(m20)}</span>`,fresh?no('創新低，條件2不符合'):(s0>m20?ok('沒創新低且站上月線，條件2符合'):'<span class="meta"><b>△</b> 沒創新低，但還在月線下，暫不算符合</span>'),!fresh&&s0>m20])}
+ // 美股
+ const g=B.GSPC;if(g){const gc=C('GSPC'),g0=gc[gc.length-1],m200=ma(gc,200);
+  rows.push(['美股','標普 vs 200日線',`${fmt(g0)}／${fmt(m200)}<br><span class="meta">${pct((g0/m200-1)*100)}</span>`,g0>m200?ok('在200日線上'):`<span class="meta">在200日線下：過去2次（2018、2022）規則都賺，但樣本少</span>`,null]);
+  const qd=thirdFri(Y,12),qi=g.findIndex(x=>x[0]===qd);
+  if(qi<0)rows.push(['美股','四巫日進場',md(qd),wait(`${md(qd)} 收盤進場`),null]);
+  else{const e=gc[qi],ret=(g0/e-1)*100;
+   rows.push(['美股','四巫日進場後（標普）',`進場 ${fmt(e)}<br><span class="meta">至今 ${pct(ret)}</span>`,ret<=-4?no('跌破 −4% 停損，全部出場'):ok('續抱'),null]);
+   const jan=g.map((x,i)=>[x[0],i]).filter(x=>x[0].slice(0,6)===`${Y+1}01`);
+   if(jan.length>=5){const p=jan[0][1]-1,f5=(gc[jan[4][1]]/gc[p]-1)*100;
+    rows.push(['美股','1月前5個交易日（標普）',`<span class="num ${cls(f5)}">${pct(f5,2)}</span>`,f5>0?ok('上漲：剩下一半抱到1月底'):no('下跌：第5天收盤全部出場'),null])}
+   else rows.push(['美股','1月前5個交易日',`已有 ${jan.length} 天`,wait('第5個交易日收盤後判讀'),null])}}
+ const auto=rows.filter(r=>r[4]!==null),hit=auto.filter(r=>r[4]).length;
+ $('stBody').innerHTML=rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="r num" style="white-space:normal"><span>${r[2]}</span></td><td><span>${r[3]}</span></td></tr>`).join('')+
+  `<tr class="hi"><td><b>台股</b></td><td>能自動判斷的進場條件</td><td class="r num">${hit}/${auto.length}</td><td>${hit>=2?ok('已達2項，再看外資和輝達'):'加上外資、輝達兩項手動勾，合計要2項以上才進場'}</td></tr>`;
+}).catch(()=>{$('stDate').textContent='讀不到總站資料（這頁要放在總站上才能自動判讀）。';$('stBody').innerHTML='<tr><td colspan="4" class="meta">無資料</td></tr>'});
 }
 </script>
 </body>
