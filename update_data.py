@@ -108,6 +108,60 @@ def download(tickers, start):
     return out
 
 
+def _tpex_get(url):
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def _num(x):
+    try:
+        return float(str(x).replace(",", ""))
+    except ValueError:
+        return None
+
+
+def fetch_twoii_tpex(since):
+    """櫃買指數改抓櫃買中心官方資料（Yahoo ^TWOII 自 2026/10/13 後不再更新）。
+    since: 'YYYYMMDD'，從該月抓到本月；回傳 [[yyyymmdd,o,h,l,c,成交金額(元)]]"""
+    y, m = int(since[:4]), int(since[4:6])
+    today = dt.date.today()
+    bars = {}
+    while (y, m) <= (today.year, today.month):
+        roc = f"{y - 1911}/{m:02d}"
+        try:
+            j = _tpex_get(f"https://www.tpex.org.tw/web/stock/iNdex_info/inxh/Inx_result.php?l=zh-tw&d={roc}&o=json")
+            rows = (j.get("tables") or [{}])[0].get("data") or j.get("aaData") or []
+            amt = {}
+            try:
+                k = _tpex_get(f"https://www.tpex.org.tw/web/stock/aftertrading/daily_trading_index/st41_result.php?l=zh-tw&d={roc}&o=json")
+                for r in (k.get("tables") or [{}])[0].get("data") or k.get("aaData") or []:
+                    p = str(r[0]).split("/")
+                    if len(p) == 3:
+                        a = _num(r[2])
+                        amt[f"{int(p[0]) + 1911}{int(p[1]):02d}{int(p[2]):02d}"] = int(a * 1000) if a else 0
+            except Exception as e:
+                print("  櫃買成交金額抓取失敗", roc, e)
+            for r in rows:
+                p = str(r[0]).replace("-", "/").split("/")
+                if len(p) != 3:
+                    continue
+                yy = int(p[0]); yy = yy + 1911 if yy < 1911 else yy
+                d = f"{yy}{int(p[1]):02d}{int(p[2]):02d}"
+                o, h, l, c = (_num(v) for v in r[1:5])
+                if c is None:
+                    continue
+                bars[d] = [d, o, h, l, c, amt.get(d, 0)]
+        except Exception as e:
+            print("  櫃買指數抓取失敗", roc, e)
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+        time.sleep(1)
+    return [bars[k] for k in sorted(bars)]
+
+
 def yahoo_symbol(s, suffix_pref):
     if s["m"] == "US":
         return s["c"].replace(".", "-")
@@ -175,6 +229,18 @@ def main():
         if got.get(sym):
             ind["bars"][key] = merge_all(ind["bars"].get(key, []), got[sym])
             print(f"  指數 {key}: 最新 {ind['bars'][key][-1][0]}")
+    # 櫃買指數：一律以櫃買中心官方資料補齊／覆蓋（Yahoo ^TWOII 已停更）
+    try:
+        tw_old = ind["bars"].get("TWOII", [])
+        since = os.environ.get("TWOII_SINCE") or (tw_old[-1][0] if tw_old else (dt.date.today() - dt.timedelta(days=400)).strftime("%Y%m%d"))
+        tp = fetch_twoii_tpex(since)
+        if tp:
+            ind["bars"]["TWOII"] = merge_all(tw_old, tp)
+            print(f"  指數 TWOII（櫃買中心）: 最新 {ind['bars']['TWOII'][-1][0]}，本次 {len(tp)} 根")
+        else:
+            print("  指數 TWOII：櫃買中心沒有回資料，維持原值")
+    except Exception as e:
+        print("  指數 TWOII：櫃買中心抓取例外", e)
     save_z(ind_path, ind)
 
     # index.json
